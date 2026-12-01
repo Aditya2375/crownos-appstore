@@ -27,7 +27,7 @@ impl Window {
             component(move |cx| {
                 provide_theme(cx, Theme::dark());
                 let store = fixture_store(cx, commands);
-                shell(cx, store)
+                shell(store)
             }),
             WIDTH,
             HEIGHT,

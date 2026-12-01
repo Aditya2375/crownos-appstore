@@ -64,7 +64,7 @@ impl Window {
                 let toasts = use_toasts(cx);
                 let store = sample.store(cx, toasts, status.clone(), library);
                 mounted.set(Some((store, toasts)));
-                shell::shell(cx, store)
+                shell::shell(store)
             }
         });
         let app = capture::mount_app(root, &app_config::app_config(), None)?;

@@ -17,6 +17,6 @@ pub fn root(initial_page: Page) -> impl View {
         let store = Store::new(cx, toasts);
         store.show(cx, initial_page);
         store.start(cx);
-        shell(cx, store)
+        shell(store)
     })
 }
