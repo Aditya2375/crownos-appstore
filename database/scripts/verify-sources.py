@@ -6,6 +6,7 @@ Prints one line per missing package and exits non-zero when any is missing.
 
 import json
 import pathlib
+import re
 import sys
 import time
 import tomllib
@@ -44,9 +45,19 @@ def fetch(url, headers=None, sleep=time.sleep):
     raise Unavailable(f"{url}: {reason}")
 
 
+CACHYOS_REPOSITORY = "https://mirror.cachyos.org/repo/x86_64/cachyos/"
+
+
+def cachyos_exists(name, fetch=fetch):
+    """Package files in the repository listing are `name-version-release-arch.pkg.tar.*`."""
+    _, body = fetch(CACHYOS_REPOSITORY)
+    return re.search(rf'href="{re.escape(name)}-[0-9][^"/]*\.pkg\.tar\.', body.decode(errors="replace")) is not None
+
+
 def pacman_exists(name):
+    """Arch's repositories first, then CachyOS's own."""
     _, body = fetch("https://archlinux.org/packages/search/json/?name=" + urllib.parse.quote(name))
-    return bool(json.loads(body or b"{}").get("results"))
+    return bool(json.loads(body or b"{}").get("results")) or cachyos_exists(name)
 
 
 def aur_exists(name):
