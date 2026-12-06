@@ -82,12 +82,23 @@ def verify(checks=CHECKS, apps=APPS):
     return missing, unchecked
 
 
+def summary(missing, unchecked):
+    """The stdout line: the misses, or an honest account of a partial run.
+    report.txt keeps this line, so an unchecked-only run must not read as
+    "every source exists"."""
+    if missing:
+        return "\n".join(missing)
+    if unchecked:
+        return f"{len(unchecked)} source(s) could not be checked; the log lists them"
+    return "every source exists"
+
+
 def main():
     missing, unchecked = verify()
     # Only confirmed misses fail the run; an unreachable registry must not
     # open a "missing upstream" issue for a package that is fine.
     print("\n".join(unchecked), file=sys.stderr)
-    print("\n".join(missing) or "every source exists")
+    print(summary(missing, unchecked))
     return 1 if missing else 0
 
 

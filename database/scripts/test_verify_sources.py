@@ -73,6 +73,13 @@ class VerifyTests(unittest.TestCase):
         self.assertEqual(len(unchecked), 1)
         self.assertIn("snap package flaky could not be checked", unchecked[0])
 
+    def test_unchecked_only_run_does_not_claim_every_source_exists(self):
+        partial = verify_sources.summary([], ["demo: snap package flaky could not be checked (x)"])
+        self.assertIn("could not be checked", partial)
+        self.assertNotIn("every source exists", partial)
+        self.assertEqual(verify_sources.summary([], []), "every source exists")
+        self.assertEqual(verify_sources.summary(["gone"], ["flaky"]), "gone")
+
     def test_malformed_registry_reply_is_unchecked_not_a_crash(self):
         def bad_json(_):
             raise ValueError("bad json")
