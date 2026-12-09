@@ -9,10 +9,9 @@ homepage = "https://app.lizardbyte.dev/Sunshine"
 license = "GPL-3.0-only"
 keywords = ["stream", "moonlight", "gamestream", "remote"]
 
-# The pacman package is in the CachyOS repository, not in Arch.
 [[sources]]
-kind = "pacman"
-package = "sunshine"
+kind = "aur"
+package = "sunshine-bin"
 
 [[sources]]
 kind = "flatpak"

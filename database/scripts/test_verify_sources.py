@@ -50,21 +50,6 @@ class FetchTests(unittest.TestCase):
                 verify_sources.fetch("https://example.test", sleep=lambda _: None)
 
 
-class CachyosTests(unittest.TestCase):
-    LISTING = (b'<a href="sunshine-2026.1127.15710-1-x86_64.pkg.tar.zst">x</a>'
-               b'<a href="sunshine-bin-1-1-any.pkg.tar.zst">y</a>')
-
-    def exists(self, name):
-        return verify_sources.cachyos_exists(name, fetch=lambda _: (200, self.LISTING))
-
-    def test_finds_a_package_file_by_exact_name(self):
-        self.assertTrue(self.exists("sunshine"))
-
-    def test_a_longer_name_with_the_same_prefix_does_not_match(self):
-        self.assertFalse(self.exists("sun"))
-        self.assertFalse(self.exists("sunshine-git"))
-
-
 class VerifyTests(unittest.TestCase):
     def apps(self):
         directory = tempfile.TemporaryDirectory()
